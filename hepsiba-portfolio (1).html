@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hepsiba Selvi M | Portfolio</title>
+<style>
+  :root{
+    --bg:#1a0d14;
+    --bg2:#2e1623;
+    --accent:#ff4f9a;
+    --accent2:#ff9ac4;
+    --text:#e8e8f5;
+    --muted:#a0a0c0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+  body{background:var(--bg);color:var(--text);scroll-behavior:smooth;}
+  a{text-decoration:none;color:inherit;}
+
+  header{
+    position:fixed;top:0;width:100%;z-index:100;
+    background:rgba(13,15,26,0.85);backdrop-filter:blur(8px);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 8%;border-bottom:1px solid #2a2a45;
+  }
+  .logo{font-size:1.5rem;font-weight:700;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  nav a{margin-left:28px;font-weight:500;color:var(--muted);transition:.3s;}
+  nav a:hover{color:var(--accent2);}
+
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:0 6%;
+    background:radial-gradient(circle at 30% 30%, rgba(124,92,255,0.25), transparent 60%),
+               radial-gradient(circle at 70% 70%, rgba(0,224,211,0.2), transparent 60%);
+  }
+  .hero .avatar{
+    width:140px;height:140px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:3rem;margin-bottom:24px;font-weight:700;color:#0d0f1a;
+  }
+  .hero h1{font-size:3rem;margin-bottom:10px;}
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero h2{font-size:1.3rem;color:var(--muted);margin-bottom:18px;font-weight:500;}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:600px;margin-bottom:30px;}
+  .btn{
+    padding:14px 32px;border-radius:30px;font-weight:600;cursor:pointer;border:none;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0d0f1a;
+    transition:.3s;font-size:1rem;margin:0 8px;
+  }
+  .btn.outline{background:transparent;border:1px solid var(--accent);color:var(--text);}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(124,92,255,0.4);}
+
+  section{padding:90px 8%;}
+  .section-title{font-size:2.3rem;margin-bottom:12px;text-align:center;}
+  .section-sub{color:var(--muted);text-align:center;max-width:600px;margin:0 auto 50px;}
+
+  /* ABOUT */
+  .about{display:flex;flex-wrap:wrap;gap:50px;align-items:center;background:var(--bg2);}
+  .about-img{
+    flex:1;min-width:280px;height:280px;border-radius:20px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-size:5rem;
+  }
+  .about-text{flex:2;min-width:280px;}
+  .about-text h2{font-size:2rem;margin-bottom:16px;}
+  .about-text p{color:var(--muted);line-height:1.8;margin-bottom:14px;}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .tag{background:#1f2238;border:1px solid #2a2a45;padding:8px 16px;border-radius:20px;font-size:.9rem;color:var(--accent2);}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;}
+  .skill-card{background:var(--bg2);border:1px solid #2a2a45;border-radius:16px;padding:28px;transition:.3s;}
+  .skill-card:hover{transform:translateY(-6px);border-color:var(--accent);}
+  .skill-card .icon{font-size:2.2rem;margin-bottom:12px;}
+  .skill-card h3{margin-bottom:8px;}
+  .skill-card p{color:var(--muted);font-size:.95rem;line-height:1.6;}
+
+  /* PROJECTS */
+  .projects{background:var(--bg2);}
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+  .project-card{
+    background:#1f2238;border:1px solid #2a2a45;border-radius:16px;overflow:hidden;
+    transition:.3s;display:flex;flex-direction:column;
+  }
+  .project-card:hover{transform:translateY(-8px);border-color:var(--accent2);}
+  .project-thumb{
+    height:140px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+  }
+  .project-body{padding:22px;flex:1;display:flex;flex-direction:column;}
+  .project-body h3{margin-bottom:8px;}
+  .project-body p{color:var(--muted);font-size:.95rem;line-height:1.6;margin-bottom:16px;flex:1;}
+  .project-links{display:flex;gap:14px;}
+  .project-links a{color:var(--accent2);font-weight:600;font-size:.9rem;}
+  .project-links a:hover{text-decoration:underline;}
+
+  /* EDUCATION / TIMELINE */
+  .timeline{max-width:700px;margin:0 auto;border-left:2px solid var(--accent);padding-left:30px;}
+  .timeline-item{margin-bottom:36px;position:relative;}
+  .timeline-item::before{
+    content:'';position:absolute;left:-39px;top:4px;width:14px;height:14px;
+    border-radius:50%;background:var(--accent2);
+  }
+  .timeline-item h3{margin-bottom:6px;}
+  .timeline-item .date{color:var(--accent2);font-size:.9rem;margin-bottom:6px;}
+  .timeline-item p{color:var(--muted);line-height:1.6;}
+
+  /* CONTACT */
+  .contact{text-align:center;background:var(--bg2);}
+  .socials{display:flex;justify-content:center;gap:20px;margin-top:30px;flex-wrap:wrap;}
+  .socials a{
+    padding:12px 26px;border:1px solid var(--accent);border-radius:30px;
+    transition:.3s;font-weight:600;
+  }
+  .socials a:hover{background:var(--accent);color:#0d0f1a;}
+
+  footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #2a2a45;font-size:.9rem;}
+
+  @media(max-width:700px){
+    nav{display:none;}
+    .hero h1{font-size:2.2rem;}
+    .section-title{font-size:1.8rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Hepsiba M</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="avatar">HS</div>
+  <h1>Hi, I'm <span>Hepsiba Selvi M</span></h1>
+  <h2>AI & Data Science Student • Full-Stack Developer</h2>
+  <p>I build practical web apps, explore AI/ML concepts, and share what I learn through code, tech tips, and short videos. Currently interning on AI-powered web development.</p>
+  <div>
+    <a class="btn" href="#projects">View Projects</a>
+    <a class="btn outline" href="#contact">Get in Touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">👩‍💻</div>
+  <div class="about-text">
+    <h2>About Me</h2>
+    <p>I'm a pre-final year B.Tech student in Artificial Intelligence & Data Science at Madras Institute of Technology, Chromepet. I love turning ideas into working applications — from full-stack platforms to AI-powered tools.</p>
+    <p>Alongside coding, I'm active on LinkedIn and GitHub, documenting my learning journey as a developer.</p>
+    <p>I'm currently completing an AI Web Development internship, working on real-world projects and sharpening my skills in web technologies and AI integration.</p>
+    <div class="tags">
+      <span class="tag">React</span>
+      <span class="tag">Flask</span>
+      <span class="tag">MySQL</span>
+      <span class="tag">Python</span>
+      <span class="tag">HTML/CSS/JS</span>
+      <span class="tag">AI/ML Concepts</span>
+      <span class="tag">DSA</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <p class="section-sub">Technologies and tools I work with</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="icon">🌐</div>
+      <h3>Frontend Development</h3>
+      <p>HTML, CSS, JavaScript, React — building responsive, modern user interfaces.</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">⚙️</div>
+      <h3>Backend Development</h3>
+      <p>Flask, REST APIs, JWT authentication, role-based access control.</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🗄️</div>
+      <h3>Databases</h3>
+      <p>MySQL — schema design, queries, and integration with full-stack apps.</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🧠</div>
+      <h3>AI & Data Science</h3>
+      <p>Core ML/AI concepts, LLM fundamentals (tokenization, embeddings, attention).</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🧩</div>
+      <h3>DSA & Problem Solving</h3>
+      <p>Strong foundation in data structures, algorithms, and clean coding practices.</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🎬</div>
+      <h3>Content Creation</h3>
+      <p>Creating tech-focused short videos and managing a growing YouTube channel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">Some things I've built</p>
+  <div class="project-grid">
+    <div class="project-card">
+      <div class="project-thumb">📚</div>
+      <div class="project-body">
+        <h3>LearnHub</h3>
+        <p>A full-stack e-learning platform with React, Flask & MySQL — featuring JWT auth, role-based access for students/instructors, and PDF certificate generation.</p>
+        <div class="project-links">
+          <a href="https://github.com/HepsibaMark/learnhub-frontend" target="_blank">Frontend</a>
+          <a href="https://github.com/HepsibaMark/learnhub-backend" target="_blank">Backend</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb">📝</div>
+      <div class="project-body">
+        <h3>AI Study Planner</h3>
+        <p>A planning tool to help students organize study schedules with AI-assisted suggestions.</p>
+        <div class="project-links">
+          <a href="https://github.com/HepsibaMark" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb">🎙️</div>
+      <div class="project-body">
+        <h3>Speech-to-Text Project</h3>
+        <p>An application converting speech input into text using core speech-processing techniques.</p>
+        <div class="project-links">
+          <a href="https://github.com/HepsibaMark" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2 class="section-title">Education & Journey</h2>
+  <p class="section-sub">My academic and learning path so far</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>B.Tech, Artificial Intelligence & Data Science</h3>
+      <div class="date">Madras Institute of Technology, Chromepet (Anna University) • 2024 - 2028</div>
+      <p>Currently in pre-final (3rd) year, CGPA 8.33. Coursework includes Linear Algebra & Numerical Methods, Image Processing, and Distributed Systems & Cloud Computing.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>AI Web Development Internship</h3>
+      <div class="date">InAmigos Foundation (via Internshala) — Project Vikas</div>
+      <p>Working on real-world web development tasks, including AI-powered website generation and NGO awareness web pages.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="section-sub">Open to internships, collaborations, and interesting conversations about tech & AI.</p>
+  <div class="socials">
+    <a href="https://github.com/HepsibaMark" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/hepsiba-selvi-m-ab1658348" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Hepsiba Selvi M. Built with HTML, CSS & curiosity 💜
+</footer>
+
+</body>
+</html>
